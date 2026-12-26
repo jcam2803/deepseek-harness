@@ -124,10 +124,10 @@ type ClientChunk = Extract<TsdownBundle['chunks'][number], { type: 'chunk' }>
 async function clientChunks(root: string, config: UserConfig): Promise<ClientChunk[]> {
   let builds: TsdownBundle[] = []
   try {
-    builds = await build({
+    builds = (await build({
       ...config, cwd: root, config: false, tsconfig: false,
       write: false, clean: false, exports: false, report: false, logLevel: 'silent',
-    })
+    })).bundles
     return builds.flatMap(bundle => bundle.chunks).filter((chunk): chunk is ClientChunk => chunk.type === 'chunk')
   } finally {
     for (const bundle of builds) await bundle[Symbol.asyncDispose]()
@@ -223,10 +223,10 @@ describe('static Client dependency delivery', () => {
       'export { marker }',
       'export const load = () => import("ordinary-library/lazy")',
     ].join('\n'))
-    const builds = await build({
+    const builds = (await build({
       ...config(root), cwd: root, config: false, tsconfig: false,
       write: false, clean: false, exports: false, report: false, logLevel: 'silent',
-    })
+    })).bundles
     try {
       const chunks = builds.flatMap(bundle => bundle.chunks).filter(chunk => chunk.type === 'chunk')
       expect(chunks.map(chunk => chunk.fileName)).toEqual(['index.js'])
@@ -351,10 +351,10 @@ describe('client bundle dynamic imports', () => {
     }
     const config = clientConfigs(root)[0]
     if (config === undefined) throw new Error('client config missing')
-    const builds = await build({
+    const builds = (await build({
       ...config, cwd: root, config: false, tsconfig: false,
       write: false, clean: false, exports: false, report: false, logLevel: 'silent',
-    })
+    })).bundles
     try {
       const registrations: DshClientModuleManifest[] = []
       const target = { __ModuleLoader__: { load: (manifest: DshClientModuleManifest) => { registrations.push(manifest) } } }
@@ -389,10 +389,10 @@ describe('client bundle dynamic imports', () => {
     for (const platform of ['node', 'browser'] as const) {
       const config = configs.find(config => config.name?.endsWith(platform === 'node' ? '/client-node' : '/client'))
       if (config === undefined) throw new Error(`${platform} config missing`)
-      const builds = await build({
+      const builds = (await build({
         ...config, cwd: root, config: false, tsconfig: false,
         write: false, clean: false, exports: false, report: false, logLevel: 'silent',
-      })
+      })).bundles
       try {
         const names = builds.flatMap(bundle => bundle.chunks).map(chunk => chunk.fileName)
         expect(names).toContain(platform === 'node' ? 'client.node.js' : 'client.browser.js')
@@ -486,7 +486,7 @@ describe('client bundle purity gate', () => {
   })
 
   it('omits unused RRULE code from a Cron-only browser import', async () => {
-    const builds = await build({
+    const builds = (await build({
       config: false, platform: 'browser', format: ['esm'], entry: ['cron-only'],
       write: false, clean: false, exports: false, report: false, logLevel: 'silent',
       plugins: [{
@@ -495,7 +495,7 @@ describe('client bundle purity gate', () => {
         load: id => id === 'cron-only'
           ? `export { Cron } from ${JSON.stringify(join(packageDir('util/time'), 'src/index.ts'))}` : null,
       }],
-    })
+    })).bundles
     try {
       const modules = builds.flatMap(bundle => bundle.chunks).flatMap(chunk => chunk.type === 'chunk' ? chunk.moduleIds : [])
         .map(id => id.replaceAll('\\', '/'))
@@ -664,10 +664,10 @@ describe('client bundle experimental input isolation', () => {
   async function bundle(owner: string, config: UserConfig): Promise<string> {
     let builds: TsdownBundle[] = []
     try {
-      builds = await build({
+      builds = (await build({
         ...config, cwd: owner, config: false, tsconfig: false,
         write: false, clean: false, exports: false, report: false, logLevel: 'silent',
-      })
+      })).bundles
       return builds.flatMap(build => build.chunks.filter(chunk => chunk.type === 'chunk').map(chunk => chunk.code)).join('\n')
     } finally {
       for (const build of builds) await build[Symbol.asyncDispose]()
