@@ -81,7 +81,7 @@ beforeAll(async () => {
   const config = clientBundle(root, ['lib/types/index.js'])({ env: { DSH_BUILD_FACE: 'client' } })
     .find(candidate => candidate.platform === 'browser')
   if (config === undefined) throw new Error('client config missing')
-  const builds = await build({ ...config, cwd: root, config: false, tsconfig: false, clean: false, exports: false, report: false, logLevel: 'silent' })
+  const builds = (await build({ ...config, cwd: root, config: false, tsconfig: false, clean: false, exports: false, report: false, logLevel: 'silent' })).bundles
   for (const bundle of builds) {
     for (const output of bundle.chunks) if (output.type === 'chunk' && output.isEntry) entryMappings = output.map?.mappings
     await bundle[Symbol.asyncDispose]()
@@ -402,7 +402,7 @@ describe('provided module build', () => {
         { name: CONSUMER, dsh: { client: { platform: 'web', external: Object.keys(PROVIDED) } } }, CONSUMER_SOURCE),
     } as const
     for (const [name, { directory, config }] of Object.entries(configs)) {
-      const builds = await build({ ...config, cwd: directory, config: false, tsconfig: false, clean: false, exports: false, report: false, logLevel: 'silent' })
+      const builds = (await build({ ...config, cwd: directory, config: false, tsconfig: false, clean: false, exports: false, report: false, logLevel: 'silent' })).bundles
       for (const bundle of builds) await bundle[Symbol.asyncDispose]()
       written.set(name, new Map(readdirSync(join(directory, 'lib')).filter(file => file !== 'types')
         .map(file => [file, readFileSync(join(directory, 'lib', file), 'utf8')])))
