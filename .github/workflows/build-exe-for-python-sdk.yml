@@ -71,7 +71,7 @@ jobs:
       version: ${{ steps.version.outputs.version }}
       repository-version: ${{ steps.version.outputs.repository-version }}
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@v7
 
       - name: Resolve repository version
         id: version
@@ -129,9 +129,9 @@ jobs:
           && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-latest' }}
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v6.3.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.10'
 
@@ -171,7 +171,7 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -193,7 +193,7 @@ jobs:
           node-version: '^24.22.3'
           cache: pnpm
 
-      - uses: actions/setup-python@v6.3.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.10'
 
@@ -202,7 +202,7 @@ jobs:
 
       # Cache pkg's target Node binary; lockfile changes roll the
       # exact key while the restore prefix can seed its replacement.
-      - uses: actions/cache@v6.1.0
+      - uses: actions/cache@v6
         with:
           path: ~/.pkg-cache
           key: pkg-fetch-${{ matrix.target }}-${{ hashFiles('pnpm-lock.yaml') }}

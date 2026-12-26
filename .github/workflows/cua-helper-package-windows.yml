@@ -59,7 +59,7 @@ jobs:
           }
           node -e "const fs = require('node:fs'); fs.rmSync(process.argv[1], { recursive: true, force: true, maxRetries: 3 }); fs.mkdirSync(process.argv[1])" $workspace
           if ($LASTEXITCODE -ne 0) { throw 'Checkout cleanup failed' }
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
           clean: true
@@ -74,7 +74,7 @@ jobs:
       - name: Configure the signing runner's writable .NET directory
         if: inputs.sign
         run: '"DOTNET_INSTALL_DIR=$env:RUNNER_TOOL_CACHE/dotnet" >> $env:GITHUB_ENV'
-      - uses: actions/setup-dotnet@v5.4.0
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
       - name: Record Windows CUA helper build inputs
