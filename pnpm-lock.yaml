@@ -263,7 +263,7 @@ importers:
         version: 4.9.0
       fflate:
         specifier: ^0.8.2
-        version: 0.8.3
+        version: 0.8.4
       istanbul-lib-report:
         specifier: ^3.0.1
         version: 3.0.1
@@ -1258,7 +1258,7 @@ importers:
         version: 8.18.1
       fflate:
         specifier: ^0.8.2
-        version: 0.8.3
+        version: 0.8.4
       http-server:
         specifier: ^14.1.1
         version: 14.1.1(debug@4.4.3(supports-color@9.4.0))(supports-color@9.4.0)
@@ -1688,7 +1688,7 @@ importers:
         version: 2.1.1
       fflate:
         specifier: ^0.8.2
-        version: 0.8.3
+        version: 0.8.4
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -8015,7 +8015,7 @@ importers:
         version: 5.11.1
       fflate:
         specifier: ^0.8.3
-        version: 0.8.3
+        version: 0.8.4
       papaparse:
         specifier: 5.7.0
         version: 5.7.0
@@ -9950,7 +9950,7 @@ importers:
         version: link:../../../vendor/schemastery
       fflate:
         specifier: ^0.8.3
-        version: 0.8.3
+        version: 0.8.4
       tar:
         specifier: ^7.5.22
         version: 7.5.22
@@ -20122,7 +20122,7 @@ importers:
         version: link:../../../vendor/schemastery
       fflate:
         specifier: ^0.8.2
-        version: 0.8.3
+        version: 0.8.4
     devDependencies:
       '@deepseek-ai/cordis':
         specifier: workspace:~
@@ -30560,8 +30560,8 @@ packages:
   fflate@0.8.2:
     resolution: {integrity: sha512-cPJU47OaAoCbg0pBvzsgpTPhmhqI5eJjh/JIu8tPj5q+T7iLvW/JAYUqmE7KOB4R1ZyEhzBaIQpQpardBF5z8A==}
 
-  fflate@0.8.3:
-    resolution: {integrity: sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==}
+  fflate@0.8.4:
+    resolution: {integrity: sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==}
 
   figures@6.1.0:
     resolution: {integrity: sha512-d+l3qxjSesT4V7v2fh+QnmFnUWv9lSpjarhShNTgBOfA0ttejbQUAlHLitbjkoRiDulW0OPoQPYIGhIC8ohejg==}
@@ -36588,7 +36588,7 @@ snapshots:
   '@tokenizer/inflate@0.2.7(supports-color@9.4.0)':
     dependencies:
       debug: 4.4.3(supports-color@9.4.0)
-      fflate: 0.8.3
+      fflate: 0.8.4
       token-types: 6.2.0
     transitivePeerDependencies:
       - supports-color
@@ -38909,7 +38909,7 @@ snapshots:
 
   fflate@0.8.2: {}
 
-  fflate@0.8.3: {}
+  fflate@0.8.4: {}
 
   figures@6.1.0:
     dependencies:
