@@ -259,8 +259,8 @@ importers:
         specifier: ^2.0.1
         version: 2.0.1(supports-color@9.4.0)
       fast-check:
-        specifier: ^4.9.0
-        version: 4.9.0
+        specifier: ^4.11.0
+        version: 4.11.0
       fflate:
         specifier: ^0.8.2
         version: 0.8.3
@@ -30384,8 +30384,8 @@ packages:
     resolution: {integrity: sha512-11Ndz7Nv+mvAC1j0ktTa7fAb0vLyGGX+rMHNBYQviQDGU0Hw7lhctJANqbPhu9nV9/izT/IntTgZ7Im/9LJs9g==}
     engines: {'0': node >=0.6.0}
 
-  fast-check@4.9.0:
-    resolution: {integrity: sha512-7ms6T7SybUev/PQITciI0yLM2pOSFy5zpG8Ty7tQofcVaQUvrMXp6CBwqF6fThLCLOrfBtuHAtwq6Yu4XPCllg==}
+  fast-check@4.11.0:
+    resolution: {integrity: sha512-V4Uc238rhQOdQlc+Gz7JG6SGBtrWnWL8d/6RyiBeCMcNKMhF6DZ0KkAVHJSyNV5r4lA0PmIpZ6iRpTVoz4qjoA==}
     engines: {node: '>=12.17.0'}
 
   fast-csv@4.3.6:
@@ -38646,7 +38646,7 @@ snapshots:
 
   extsprintf@1.3.0: {}
 
-  fast-check@4.9.0:
+  fast-check@4.11.0:
     dependencies:
       pure-rand: 8.4.0
 
