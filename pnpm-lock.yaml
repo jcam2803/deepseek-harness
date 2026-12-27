@@ -244,8 +244,8 @@ importers:
         specifier: 6.21.0
         version: 6.21.0(patch_hash=5f86cdffd46809beef2ec11e8cd2b34b263568f49546c9fb27b8094db9cc3914)(supports-color@9.4.0)
       '@yarnpkg/cli-dist':
-        specifier: 4.18.0
-        version: 4.18.0
+        specifier: 4.19.0
+        version: 4.19.0
       diff:
         specifier: ^9.0.0
         version: 9.0.0
@@ -29167,8 +29167,8 @@ packages:
     engines: {node: '>=22.0.0'}
     hasBin: true
 
-  '@yarnpkg/cli-dist@4.18.0':
-    resolution: {integrity: sha512-WV9H+/O8BPElO7GKzrKipTtCNt8/gBCUJaNAEOw4U/x2k17aZjseYzll4QhpZE4xIsEvo8bK6KvjhsXuHrclPg==}
+  '@yarnpkg/cli-dist@4.19.0':
+    resolution: {integrity: sha512-jjv4NIPlz974CUxGIdQDuK7mRb1f26BFIdkCkuFcM/64LT9tTRVj7/UqEv9bcB8DKFvtUw680CVo71bEBsHjuA==}
     engines: {node: '>=18.12.0'}
     hasBin: true
 
@@ -37188,7 +37188,7 @@ snapshots:
       - react-native-b4a
       - supports-color
 
-  '@yarnpkg/cli-dist@4.18.0': {}
+  '@yarnpkg/cli-dist@4.19.0': {}
 
   '@yarnpkg/parsers@3.1.0':
     dependencies:
