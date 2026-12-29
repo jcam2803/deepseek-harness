@@ -49,6 +49,8 @@ const DEPLOY_ONLY_DOCS = ['README.md', 'README.zh.md', 'README.i18n.yaml']
 const ASSET_GLOBS = [
   'package.json',
   '*.mjs',
+  // The bundled primary-runtime helper loads @electron-internal/extract-zip's native binding beside its own chunk.
+  '*.node',
   'node_modules/**/*.js',
   'node_modules/**/*.cjs',
   'node_modules/**/*.mjs',
@@ -303,6 +305,16 @@ function formatCommand(command: string, args: string[]): string {
 }
 
 /**
+ * Native @electron-internal/extract-zip bindings that can serve this build host; the
+ * bundled helper requires the matching `.node` file relative to its own output chunk.
+ */
+function extractZipBindingNames(): string[] {
+  if (process.platform === 'darwin') return ['index.darwin-universal.node']
+  if (process.platform === 'win32') return [`index.win32-${process.arch}-msvc.node`]
+  return [`index.linux-${process.arch}-gnu.node`, `index.linux-${process.arch}-musl.node`]
+}
+
+/**
  * Sequential build pipeline. Subprocesses inherit stdio and errors include
  * the command; dry runs print commands and filesystem changes.
  */
@@ -414,6 +426,12 @@ class SingleExeBuild {
     } finally {
       for (const entry of Object.values(entries)) await rm(entry, { force: true })
     }
+    const bindingDir = join(sourceModules, '@electron-internal/extract-zip')
+    const bindings = extractZipBindingNames().filter(name => existsSync(join(bindingDir, name)))
+    if (bindings.length === 0) {
+      throw new Error(`build-exe-for-python-sdk: @electron-internal/extract-zip has no binding for ${process.platform}-${process.arch}`)
+    }
+    for (const binding of bindings) await copyFile(join(bindingDir, binding), join(this.staging, binding))
     const manifest = JSON.parse(await readFile(manifestPath, 'utf8')) as Record<string, unknown>
     await writeFile(manifestPath, `${JSON.stringify({ ...manifest, ...patch }, null, 2)}\n`)
     await this.run('resource helper imports', process.execPath, ['--input-type=module', '--eval',

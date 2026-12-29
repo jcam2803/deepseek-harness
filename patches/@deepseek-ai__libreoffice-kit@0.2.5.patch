@@ -1,0 +1,9 @@
+diff --git a/package.json b/package.json
+--- a/package.json
++++ b/package.json
+@@ -120,4 +120,4 @@
+   "dependencies": {
+-    "fflate": "0.8.2",
++    "fflate": "0.8.4",
+     "fontkit": "2.0.4",
+     "saxes": "6.0.0"

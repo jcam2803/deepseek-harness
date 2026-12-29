@@ -5,7 +5,6 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  extract-zip>yauzl: 3.4.0
   undici@^6: 6.29.1
   undici@^7: 7.30.2
   undici@^8: 8.12.4
@@ -33,9 +32,11 @@ overrides:
   uuid@8: 11.1.1
   uuid@9: 11.1.1
   vitepress>vite: 6.4.6
+  fflate: 0.8.4
 
 patchedDependencies:
   '@botiverse/oar@0.67.0': 65de2ca1966421e30893d8d4fed6a3d88e4247e131e7575fe791246e594538d6
+  '@deepseek-ai/libreoffice-kit@0.2.5': 75f64b5776bbbaa4ef9b69bd0e92190b133618a463c60240c9139bb9d8101296
   '@earendil-works/pi-ai@1.11.0': ea28b0076c337ea67a1d01770a0b0721856143f595eb6ce3db9ea5699bb899da
   '@electron/osx-sign@1.3.3': 280e7b2816caf01423097d24e79107a66afeb563a348630ce9928ae8499a5861
   '@fortune-sheet/core@1.0.4': 8791a230763dbf853fd65d627c68c31de37209992851377855e16cf08ea70532
@@ -220,6 +221,9 @@ importers:
       '@deepseek-ai/dsh-working-directory':
         specifier: workspace:*
         version: link:packages/session/working-directory
+      '@electron-internal/extract-zip':
+        specifier: ^1.0.11
+        version: 1.0.11
       '@stylistic/eslint-plugin':
         specifier: ^5.10.0
         version: 5.10.0(eslint@10.5.0(jiti@2.7.0)(supports-color@9.4.0))
@@ -277,14 +281,11 @@ importers:
       execa:
         specifier: ^10.0.1
         version: 10.0.1
-      extract-zip:
-        specifier: ^2.0.1
-        version: 2.0.1(supports-color@9.4.0)
       fast-check:
         specifier: ^4.11.0
         version: 4.11.0
       fflate:
-        specifier: ^0.8.2
+        specifier: 0.8.4
         version: 0.8.4
       istanbul-lib-report:
         specifier: ^3.0.1
@@ -933,6 +934,9 @@ importers:
       '@deepseek-ai/node-addon-system':
         specifier: workspace:~
         version: link:../../native/system/packages/entry
+      '@electron-internal/extract-zip':
+        specifier: ^1.0.11
+        version: 1.0.11
       '@electron/get':
         specifier: ^5.1.0
         version: 5.1.0(supports-color@9.4.0)
@@ -963,9 +967,6 @@ importers:
       electron-builder:
         specifier: ^26.17.0
         version: 26.17.0(electron-builder-squirrel-windows@26.17.0)(supports-color@9.4.0)
-      extract-zip:
-        specifier: ^2.0.1
-        version: 2.0.1(supports-color@9.4.0)
       js-yaml:
         specifier: ^4.3.2
         version: 4.3.2
@@ -1279,7 +1280,7 @@ importers:
         specifier: 8.18.1
         version: 8.18.1
       fflate:
-        specifier: ^0.8.2
+        specifier: 0.8.4
         version: 0.8.4
       http-server:
         specifier: ^14.1.1
@@ -1709,7 +1710,7 @@ importers:
         specifier: ^2.0.0
         version: 2.1.1
       fflate:
-        specifier: ^0.8.2
+        specifier: 0.8.4
         version: 0.8.4
       react:
         specifier: ^19.3.1
@@ -4308,7 +4309,7 @@ importers:
         version: link:../../typert/registry
       '@deepseek-ai/libreoffice-kit':
         specifier: 0.2.5
-        version: 0.2.5
+        version: 0.2.5(patch_hash=75f64b5776bbbaa4ef9b69bd0e92190b133618a463c60240c9139bb9d8101296)
     optionalDependencies:
       '@deepseek-ai/dsh-cua-macos':
         specifier: workspace:*
@@ -8036,7 +8037,7 @@ importers:
         specifier: 5.12.1
         version: 5.12.1
       fflate:
-        specifier: ^0.8.3
+        specifier: 0.8.4
         version: 0.8.4
       papaparse:
         specifier: 5.7.1
@@ -9242,7 +9243,7 @@ importers:
         version: link:../../util/values
       '@deepseek-ai/libreoffice-kit':
         specifier: 0.2.5
-        version: 0.2.5
+        version: 0.2.5(patch_hash=75f64b5776bbbaa4ef9b69bd0e92190b133618a463c60240c9139bb9d8101296)
       '@testing-library/react':
         specifier: ^16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -9971,7 +9972,7 @@ importers:
         specifier: link:../../../vendor/schemastery
         version: link:../../../vendor/schemastery
       fflate:
-        specifier: ^0.8.3
+        specifier: 0.8.4
         version: 0.8.4
       tar:
         specifier: 8.2.1
@@ -11472,7 +11473,7 @@ importers:
         version: link:../../typert/protocol
       '@deepseek-ai/libreoffice-kit':
         specifier: 0.2.5
-        version: 0.2.5
+        version: 0.2.5(patch_hash=75f64b5776bbbaa4ef9b69bd0e92190b133618a463c60240c9139bb9d8101296)
       '@deepseek-ai/schemastery':
         specifier: link:../../../vendor/schemastery
         version: link:../../../vendor/schemastery
@@ -20143,7 +20144,7 @@ importers:
         specifier: link:../../../vendor/schemastery
         version: link:../../../vendor/schemastery
       fflate:
-        specifier: ^0.8.2
+        specifier: 0.8.4
         version: 0.8.4
     devDependencies:
       '@deepseek-ai/cordis':
@@ -21453,7 +21454,7 @@ importers:
         version: link:../shared-texture
       '@deepseek-ai/libreoffice-kit':
         specifier: 0.2.5
-        version: 0.2.5
+        version: 0.2.5(patch_hash=75f64b5776bbbaa4ef9b69bd0e92190b133618a463c60240c9139bb9d8101296)
       node-api-headers:
         specifier: 1.9.0
         version: 1.9.0
@@ -26114,8 +26115,8 @@ packages:
     resolution: {integrity: sha512-9o02tJbfWlCpbwZUo/6F/r51kTbqIeM5VirJo2qA7mwbJiM1E6rwsBh465t81JD8vCPdRMSQo98Y3N3Wj/rAfg==}
     engines: {node: '>=22.19.0'}
 
-  '@electron-internal/extract-zip@1.0.5':
-    resolution: {integrity: sha512-+bqFCP98pLI0Tt0XQo1TmlXtwjWchISndDOxCkEcIuUgXWpBnLyRI+2DU+mesvnMMX6L1XDqYNA0lXNDHd/yiA==}
+  '@electron-internal/extract-zip@1.0.11':
+    resolution: {integrity: sha512-CJnEAEpghOV29cBCQCLUptZOwW4ttzFuSvGsRHwSbbSb03C/mo5crmt8Q3dpS1AC2L/KtYS3I1R+DSAHaUzZjA==}
     engines: {node: '>=22.12.0'}
 
   '@electron/asar@3.4.1':
@@ -28595,9 +28596,6 @@ packages:
   '@types/ws@8.18.1':
     resolution: {integrity: sha512-ThVF6DCVhA8kUGy+aazFQ4kXQ7E1Ty7A3ypFOe0IcJV8O/M511G99AW24irKrW56Wt44yG9+ij8FaqoBGkuBXg==}
 
-  '@types/yauzl@2.10.3':
-    resolution: {integrity: sha512-oJoftv0LSuaDZE3Le4DbKX+KS9G36NzOeSap90UIK0yMA/NhKJhqlSGtNDORNRaIbQfzjXDrQa0ytJ6mNRGz/Q==}
-
   '@types/yauzl@3.4.0':
     resolution: {integrity: sha512-NRPn5w6h8dhcnmx3YIRQcqMywY/+nND/uOkJessedcrowO3C0AssHp3tMJpxKAwOhFOo0OV1y9VtsC5hbKKBAw==}
 
@@ -30214,11 +30212,6 @@ packages:
   extend@3.0.2:
     resolution: {integrity: sha512-fjquC59cD7CyW6urNXK0FBufkZcoiGG80wTuPujX590cB5Ttln20E2UB4S/WARVqhXffZl2LNgS+gQdPIIim/g==}
 
-  extract-zip@2.0.1:
-    resolution: {integrity: sha512-GDhU9ntwuKyGXdZBUgTIe+vXnWj0fppUEtMDL0+idd5Sta8TGpHssn/eusA9mrPr9qNDym6SxAYZjNvCn/9RBg==}
-    engines: {node: '>= 10.17.0'}
-    hasBin: true
-
   extsprintf@1.3.0:
     resolution: {integrity: sha512-11Ndz7Nv+mvAC1j0ktTa7fAb0vLyGGX+rMHNBYQviQDGU0Hw7lhctJANqbPhu9nV9/izT/IntTgZ7Im/9LJs9g==}
     engines: {'0': node >=0.6.0}
@@ -30280,9 +30273,6 @@ packages:
   fetch-blob@3.2.0:
     resolution: {integrity: sha512-7yAQpD2UMJzLi1Dqv7qFYnPbaPx7ZfFK6PiIxQ4PfkGPyNyl2Ugx+a/umUonmKqjhM4DnfbMvdX6otXq83soQQ==}
     engines: {node: ^12.20 || >= 14.13}
-
-  fflate@0.8.2:
-    resolution: {integrity: sha512-cPJU47OaAoCbg0pBvzsgpTPhmhqI5eJjh/JIu8tPj5q+T7iLvW/JAYUqmE7KOB4R1ZyEhzBaIQpQpardBF5z8A==}
 
   fflate@0.8.4:
     resolution: {integrity: sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==}
@@ -34195,9 +34185,9 @@ snapshots:
   '@deepseek-ai/libreoffice-kit-win32-x64@0.2.4':
     optional: true
 
-  '@deepseek-ai/libreoffice-kit@0.2.5':
+  '@deepseek-ai/libreoffice-kit@0.2.5(patch_hash=75f64b5776bbbaa4ef9b69bd0e92190b133618a463c60240c9139bb9d8101296)':
     dependencies:
-      fflate: 0.8.2
+      fflate: 0.8.4
       fontkit: 2.0.4
       saxes: 6.0.0
     optionalDependencies:
@@ -34362,7 +34352,7 @@ snapshots:
       marked: 18.0.11
       marked-cjk-friendly: 0.1.2(marked@18.0.11)
 
-  '@electron-internal/extract-zip@1.0.5': {}
+  '@electron-internal/extract-zip@1.0.11': {}
 
   '@electron/asar@3.4.1':
     dependencies:
@@ -36433,11 +36423,6 @@ snapshots:
     dependencies:
       '@types/node': 22.20.1
 
-  '@types/yauzl@2.10.3':
-    dependencies:
-      '@types/node': 22.20.1
-    optional: true
-
   '@types/yauzl@3.4.0':
     dependencies:
       '@types/node': 26.4.1
@@ -37908,7 +37893,7 @@ snapshots:
 
   electron@44.11.5(supports-color@9.4.0):
     dependencies:
-      '@electron-internal/extract-zip': 1.0.5
+      '@electron-internal/extract-zip': 1.0.11
       '@electron/get': 5.1.0(supports-color@9.4.0)
       '@types/node': 24.13.3
     transitivePeerDependencies:
@@ -38247,16 +38232,6 @@ snapshots:
 
   extend@3.0.2: {}
 
-  extract-zip@2.0.1(supports-color@9.4.0):
-    dependencies:
-      debug: 4.4.3(supports-color@9.4.0)
-      get-stream: 5.2.0
-      yauzl: 3.4.0
-    optionalDependencies:
-      '@types/yauzl': 2.10.3
-    transitivePeerDependencies:
-      - supports-color
-
   extsprintf@1.3.0: {}
 
   fast-check@4.11.0:
@@ -38316,8 +38291,6 @@ snapshots:
     dependencies:
       node-domexception: 1.0.0
       web-streams-polyfill: 3.3.3
-
-  fflate@0.8.2: {}
 
   fflate@0.8.4: {}
 

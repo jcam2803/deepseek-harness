@@ -22,7 +22,9 @@ Issues = "https://github.com/deepseek-ai/deepseek-harness/issues"
 Source = "https://github.com/deepseek-ai/deepseek-harness"
 
 [dependency-groups]
-test = ["pytest>=8.0", "Pillow==13.0.0"]
+# Pillow's ImageMath overflow fix (python-pillow/Pillow#10641, CVE-2026-137940) is merged
+# but not in a release yet: pin the fixed main commit (13.1.0.dev0) until 13.1.0 ships.
+test = ["pytest>=8.0", "Pillow @ git+https://github.com/python-pillow/Pillow.git@f1d7ae17507a9131ee5f7599dd045a6ef4d40e08"]
 
 [tool.pytest.ini_options]
 addopts = "-q"

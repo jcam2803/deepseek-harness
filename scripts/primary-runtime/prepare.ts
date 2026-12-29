@@ -8,7 +8,8 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
-import extractZip from 'extract-zip'
+import extractZip from '@electron-internal/extract-zip'
+import { unzipSync } from 'fflate'
 import { x as extractTar } from 'tar'
 import { copyPrimaryRuntime, parsePrimaryRuntime, workspaceDependencyPaths, type PrimaryRuntimeManifest } from '@deepseek-ai/dsh-tool-workspace-dependencies'
 import { acceptsNpmPlatform } from '../npm-platform.ts'
@@ -138,15 +139,15 @@ export function primaryRuntimePayloadDigest(
  * @returns Resolves after extraction without command wrappers; rejects other wheel installation schemes.
  */
 export async function unpackPrimaryRuntimeWheel(archive: string, destination: string): Promise<void> {
-  await extractZip(archive, {
-    dir: destination,
-    onEntry: (entry) => {
-      const [directory, scheme] = entry.fileName.split('/')
-      if (directory?.endsWith('.data') && scheme !== '' && scheme !== 'scripts') {
-        throw new Error(`primary runtime: wheel requires unsupported installation paths: ${entry.fileName}`)
-      }
-    },
-  })
+  const names: string[] = []
+  unzipSync(readFileSync(archive), { filter: (entry) => { names.push(entry.name); return false } })
+  for (const name of names) {
+    const [directory, scheme] = name.split('/')
+    if (directory?.endsWith('.data') && scheme !== '' && scheme !== 'scripts') {
+      throw new Error(`primary runtime: wheel requires unsupported installation paths: ${name}`)
+    }
+  }
+  await extractZip(archive, { dir: destination })
 }
 
 /**
