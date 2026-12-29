@@ -304,7 +304,7 @@
     "diff": "^9.0.0",
     "eslint-plugin-sonarjs": "^4.2.3",
     "execa": "^10.2.1",
-    "zod": "4.6.6",
+    "zod": "4.6.7",
     "@electron-internal/extract-zip": "^1.0.11",
     "fast-check": "^4.11.0",
     "fflate": "^0.8.2",

@@ -39,7 +39,7 @@
     "execa": "^10.2.1",
     "which-command": "^0.1.0",
     "p-limit": "7.3.3",
-    "zod": "4.6.6"
+    "zod": "4.6.7"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
