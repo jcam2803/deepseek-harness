@@ -25,6 +25,32 @@ overrides:
   'undici@^8': '8.12.4'
   '@deepseek-ai/cosmokit': 'link:vendor/cosmokit'
   '@deepseek-ai/schemastery': 'link:vendor/schemastery'
+  # Security-alert remediation (Dec 2026): force patched releases of transitive
+  # dependencies whose parents still resolve a vulnerable range. Prefer a
+  # version already present in the lockfile to keep release-age exemptions new
+  # and review surface small. Drop an entry once its parents widen their range.
+  'tar': '8.2.1'
+  'hono': '4.13.28'
+  '@hono/node-server': '2.2.0'
+  '@modelcontextprotocol/sdk': '1.32.3'
+  'happy-dom': '21.0.4'
+  'cross-spawn': '7.1.2'
+  'unzipper': '0.12.5'
+  'protobufjs@7': '7.6.6'
+  'parse5': '8.1.1'
+  'qs': '6.17.2'
+  'body-parser': '2.4.0'
+  'ip-address': '10.7.8'
+  'katex': '0.18.7'
+  'semver@5': '5.7.3'
+  'semver@6': '6.3.2'
+  'semver@7': '7.8.6'
+  'minimatch@9': '11.0.13'
+  'minimatch@10': '11.0.13'
+  'glob@13': '14.0.9'
+  'uuid@8': '11.1.1'
+  'uuid@9': '11.1.1'
+  'vitepress>vite': '6.4.6'
 
 peerDependencyRules:
   allowedVersions:
