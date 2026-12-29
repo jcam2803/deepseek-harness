@@ -51,6 +51,8 @@ overrides:
   'uuid@9': '11.1.1'
   'vitepress>vite': '6.4.6'
   'fflate': '0.8.4'
+  # Stagehand 4.4.0 declares zod 4.6.6 exactly; keep the workspace's single zod copy instead.
+  '@browserbasehq/stagehand>zod': '4.6.7'
 
 peerDependencyRules:
   allowedVersions:
